@@ -1,4 +1,5 @@
 from django.contrib import admin
+﻿from django.contrib import admin
 
 from .models import Categoria, Mensagem
 
@@ -13,4 +14,6 @@ class CategoriaAdmin(admin.ModelAdmin):
 class MensagemAdmin(admin.ModelAdmin):
     list_display = ("titulo", "categoria", "criada_em")
     list_filter = ("categoria",)
+    search_fields = ("titulo", "conteudo")
+    list_display = ("titulo", "criada_em")
     search_fields = ("titulo", "conteudo")
