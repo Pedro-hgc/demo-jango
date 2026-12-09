@@ -1,7 +1,7 @@
 from django.contrib import admin
-﻿from django.contrib import admin
+from django.contrib import admin
 
-from .models import Categoria, Mensagem
+from .models import Categoria, Mensagem, Tag 
 
 
 @admin.register(Categoria)
@@ -13,7 +13,6 @@ class CategoriaAdmin(admin.ModelAdmin):
 @admin.register(Mensagem)
 class MensagemAdmin(admin.ModelAdmin):
     list_display = ("titulo", "categoria", "criada_em")
-    list_filter = ("categoria",)
+    list_filter = ("categoria","tags")
     search_fields = ("titulo", "conteudo")
-    list_display = ("titulo", "criada_em")
-    search_fields = ("titulo", "conteudo")
+    filter_horizontal = ("tags",)
